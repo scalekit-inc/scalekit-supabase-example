@@ -20,8 +20,8 @@ export interface SessionData {
   supabase_access_token: string;
 }
 
-export function getSession(): SessionData | null {
-  const cookieStore = cookies();
+export async function getSession(): Promise<SessionData | null> {
+  const cookieStore = await cookies();
   const sessionCookie = cookieStore.get(SESSION_COOKIE_NAME);
   if (!sessionCookie?.value) return null;
   try {
@@ -48,8 +48,8 @@ export async function clearSession(): Promise<void> {
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
 
-export function getOAuthState(): string | null {
-  const cookieStore = cookies();
+export async function getOAuthState(): Promise<string | null> {
+  const cookieStore = await cookies();
   return cookieStore.get(STATE_COOKIE_NAME)?.value ?? null;
 }
 

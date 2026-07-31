@@ -4,7 +4,7 @@ import { getSession, clearSession } from '@/lib/cookies';
 
 export async function POST(request: NextRequest) {
   try {
-    const session = getSession();
+    const session = await getSession();
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? request.nextUrl.origin;
 
     if (session?.tokens.id_token) {

@@ -8,7 +8,7 @@ import type { Database } from '@/lib/database.types';
 type TodoRow = Database['public']['Tables']['todo']['Row'];
 
 export default async function HomePage() {
-  const session = getSession();
+  const session = await getSession();
 
   if (!session) {
     return (

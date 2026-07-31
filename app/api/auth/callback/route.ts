@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const storedState = getOAuthState();
+  const storedState = await getOAuthState();
   if (!state || state !== storedState) {
     return NextResponse.redirect(
       new URL('/error?error=' + encodeURIComponent('Invalid state. Please try again.'), baseUrl)
