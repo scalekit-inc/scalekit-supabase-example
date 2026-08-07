@@ -9,7 +9,7 @@ type TodoRow = Database['public']['Tables']['todo']['Row'];
 type TodoInsert = Database['public']['Tables']['todo']['Insert'];
 
 export async function addTodo(title: string) {
-  const session = getSession();
+  const session = await getSession();
   if (!session) return { error: 'Not authenticated', todo: null };
   const supabase = getSupabaseClient(session.supabase_access_token);
   const row: TodoInsert = { title: title.trim(), user_id: session.user.sub };
@@ -20,7 +20,7 @@ export async function addTodo(title: string) {
 }
 
 export async function toggleTodo(id: number, isComplete: boolean) {
-  const session = getSession();
+  const session = await getSession();
   if (!session) return { error: 'Not authenticated', isComplete: undefined };
   const supabase = getSupabaseClient(session.supabase_access_token);
   const { data, error } = await withRetry(() =>
@@ -32,7 +32,7 @@ export async function toggleTodo(id: number, isComplete: boolean) {
 }
 
 export async function deleteTodo(id: number) {
-  const session = getSession();
+  const session = await getSession();
   if (!session) return { error: 'Not authenticated' };
   const supabase = getSupabaseClient(session.supabase_access_token);
   const { error } = await withRetry(() => supabase.from('todo').delete().eq('id', id));
