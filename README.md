@@ -39,6 +39,8 @@ Copy `.env.example` to `.env` and fill in all values. Ensure:
 ### 4. Install and run
 
 ```bash
+git clone https://github.com/scalekit-inc/scalekit-supabase-example.git
+cd scalekit-supabase-example
 npm install
 npm run dev
 ```
