@@ -4,13 +4,13 @@ let scalekitClient: ScalekitClient | null = null;
 
 export function getScalekitClient(): ScalekitClient {
   if (!scalekitClient) {
-    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL ?? process.env.SCALEKIT_ENV_URL;
+    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
     const clientId = process.env.SCALEKIT_CLIENT_ID;
     const clientSecret = process.env.SCALEKIT_CLIENT_SECRET;
 
     if (!envUrl || !clientId || !clientSecret) {
       throw new Error(
-        'Missing Scalekit config. Set SCALEKIT_ENVIRONMENT_URL (or SCALEKIT_ENV_URL), SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET.'
+        'Missing Scalekit config. Set SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET.'
       );
     }
 
